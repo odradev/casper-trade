@@ -1,5 +1,6 @@
 mod common;
 use casper_trade_contracts::factory::{Factory, FactoryUpgradeArgs};
+use casper_trade_contracts::pair::errors::PairError;
 use casper_trade_contracts::router::{Router, RouterHostRef, RouterInitArgs};
 use common::{setup, TestContext};
 use odra::casper_types::bytesrepr::FromBytes;
@@ -146,23 +147,20 @@ fn created_pairs_join_the_dapp() {
     }
 }
 
-// A pair created directly through the PairFactory cannot join: only the Factory registers pairs.
+// A pair cannot be created directly through the PairFactory, so it cannot try to join: only the
+// Factory creates pairs (and registers them).
 #[test]
-fn pairs_created_elsewhere_do_not_join() {
+fn pairs_cannot_be_created_past_the_factory() {
     let mut context = setup();
     context.env.set_caller(context.alice);
-    let (fake, _) = context.pair_factory.new_contract(
+    let fake = context.pair_factory.try_new_contract(
         "Fake".to_string(),
         context.factory.address(),
         context.token0.address(),
         context.wcspr_partner.address(),
         context.router.address(),
     );
-    assert_eq!(
-        context.router.try_add_dapp_contract(&fake, false),
-        Err(AccessError::CallerNotTheOwner.into())
-    );
-    assert!(!context.router.is_dapp_contract(&fake));
+    assert_eq!(fake.map(|r| r.0), Err(PairError::Forbidden.into()));
 }
 
 // The Factory creates pairs only while it is a registrar of the registry it points to.
@@ -221,7 +219,7 @@ fn upgraded_pairs_follow_the_factory_registry() {
     Factory::try_upgrade(&env, context.factory.address(), moved).unwrap();
     context
         .pair_factory
-        .upgrade_child_contract(context.pair.symbol());
+        .upgrade_child_contract(context.pair_name());
 
     assert_eq!(context.pair.get_dapp_registry(), other.address());
     assert!(env.emitted_event(
@@ -246,7 +244,7 @@ fn upgrading_a_pair_in_place_keeps_its_registry() {
 
     context
         .pair_factory
-        .upgrade_child_contract(context.pair.symbol());
+        .upgrade_child_contract(context.pair_name());
 
     assert_eq!(context.pair.get_dapp_registry(), registry);
     assert_eq!(context.env.events_count(&context.pair), events_before);

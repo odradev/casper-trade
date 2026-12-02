@@ -18,7 +18,7 @@ use scenarios::dapp_registry::{point_factory_to_registry, register, set_dapp_met
 use scenarios::{
     AddLiquidity, AddLiquidityCSPR, AddWCSPR, CheckDappRegistry, CreateDappPair, DeployWcspr,
     MigrateToDappRegistry, SetupPair, SetupSamples, SwapTokens, UpgradeFactory, UpgradePairs,
-    UpgradeRouter,
+    UpgradeRouter, UpgradeTradeFactory,
 };
 
 /// Deploys all Casper Trade contracts
@@ -130,6 +130,7 @@ pub fn main() {
         .scenario(UpgradePairs)
         .scenario(UpgradeFactory)
         .scenario(UpgradeRouter)
+        .scenario(UpgradeTradeFactory)
         .scenario(AddWCSPR)
         .scenario(DeployWcspr)
         .scenario(SetupSamples)

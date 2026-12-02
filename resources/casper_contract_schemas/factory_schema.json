@@ -248,6 +248,11 @@
       "discriminant": 20000
     },
     {
+      "name": "PairNotFound",
+      "description": "",
+      "discriminant": 4
+    },
+    {
       "name": "PermissionDenied",
       "description": "",
       "discriminant": 3
@@ -408,7 +413,7 @@
     },
     {
       "name": "get_pair_name",
-      "description": "Returns the pair name under which it was deployed by factory.",
+      "description": "Returns the name under which the pair of the tokens is stored in the PairFactory: the name to pass to `upgrade_child_contract`.",
       "is_mutable": false,
       "is_payable": false,
       "arguments": [
@@ -599,6 +604,16 @@
             "value": "Key"
           }
         ]
+      },
+      {
+        "name": "pair_names",
+        "index": 6,
+        "kind": "mapping",
+        "key": "Key",
+        "value": {
+          "kind": "value",
+          "ty": "String"
+        }
       }
     ]
   }

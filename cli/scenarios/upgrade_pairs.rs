@@ -1,6 +1,7 @@
 use super::utils::{create_token_ref, parse_token_input};
+use casper_trade_contracts::factory::Factory;
 use casper_trade_contracts::pair::PairFactory;
-use casper_trade_contracts::utils::{contract_symbol, sort_tokens};
+use casper_trade_contracts::utils::sort_tokens;
 use odra::host::HostEnv;
 use odra::schema::casper_contract_schema::NamedCLType;
 use odra_cli::{
@@ -48,6 +49,8 @@ impl Scenario for UpgradePairs {
 
         // Get the PairFactory
         let mut pair_factory = container.contract_ref::<PairFactory>(env)?;
+        // The Factory knows the name each pair is stored under in the PairFactory.
+        let factory = container.contract_ref::<Factory>(env)?;
 
         odra_cli::log("Upgrading pairs created by PairFactory:");
         odra_cli::log(format!("  Token pairs to upgrade: {:?}", pair_specs));
@@ -104,7 +107,7 @@ impl Scenario for UpgradePairs {
             let token_a_symbol = token_a.symbol();
             let token_b_symbol = token_b.symbol();
 
-            let pair_symbol = contract_symbol(&token_a_symbol, &token_b_symbol);
+            let pair_symbol = factory.get_pair_name(token0_address, token1_address);
 
             odra_cli::log(format!(
                 "  Sorted tokens: token0={}, token1={}",

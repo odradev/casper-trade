@@ -73,6 +73,13 @@ impl Pair {
         token1: Address,
         dapp_registry: Address,
     ) {
+        // Only a factory contract creates a pair, and it names itself as the pair's factory. In a
+        // factory-created contract the caller is the caller of the PairFactory, so a pair made by
+        // calling the PairFactory directly (an account, or a contract posing as another factory)
+        // is refused.
+        if !factory.is_contract() || self.env().caller() != factory {
+            self.env().revert(PairError::Forbidden);
+        }
         self.factory.set(factory);
         self.revision.set(NEWEST_REVISION);
         self.dapp.set_dapp_registry(&dapp_registry);

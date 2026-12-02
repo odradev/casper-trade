@@ -15,3 +15,21 @@ lto = true
 
 [profile.dev.package."*"]
 opt-level = 3
+
+# Odra 2.10.1 with the factory child-name fix (the 2.10 backport, odradev/odra branch
+# fix/factory-child-name-2.10). Until it is released: replace with `version = "2.10.2"` (or the version it
+# is released as) and drop this section.
+[patch.crates-io]
+odra = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-build = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-casper-livenet-env = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-casper-rpc-client = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-casper-test-vm = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-casper-wasm-env = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-cli = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-core = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-macros = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-modules = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-schema = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-test = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
+odra-vm = { git = "https://github.com/odradev/odra.git", branch = "fix/factory-child-name-2.10" }
