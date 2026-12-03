@@ -265,6 +265,16 @@
   ],
   "entry_points": [
     {
+      "name": "revision",
+      "description": "The revision of the code the factory was installed or last upgraded with (0 before the child-name fix). A read call runs the caller's code on the chain's storage, so it is this stored value that tells an upgraded factory.",
+      "is_mutable": false,
+      "is_payable": false,
+      "arguments": [],
+      "return_ty": "U8",
+      "is_contract_context": true,
+      "access": "public"
+    },
+    {
       "name": "set_dapp_registry",
       "description": "Points the factory to a dapp registry. Only an admin may call it.",
       "is_mutable": true,
@@ -614,6 +624,12 @@
           "kind": "value",
           "ty": "String"
         }
+      },
+      {
+        "name": "revision",
+        "index": 7,
+        "kind": "value",
+        "ty": "U8"
       }
     ]
   }

@@ -473,6 +473,16 @@
   ],
   "entry_points": [
     {
+      "name": "revision",
+      "description": "The revision stored by the last `init` or `upgrade`: `NEWEST_REVISION` once the pair runs the current code. A read call runs the caller's code on the chain's storage, so it is the stored value, not the presence of this entry point, that tells an upgraded pair.",
+      "is_mutable": false,
+      "is_payable": false,
+      "arguments": [],
+      "return_ty": "U8",
+      "is_contract_context": true,
+      "access": "public"
+    },
+    {
       "name": "initialize",
       "description": "",
       "is_mutable": true,

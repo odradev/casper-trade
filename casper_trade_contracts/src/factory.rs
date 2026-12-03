@@ -28,7 +28,12 @@ pub struct Factory {
     /// The name each pair is stored under in the `PairFactory` (the name `upgrade_child_contract`
     /// takes). Pairs created before it existed have no entry: their name is `contract_symbol`.
     pair_names: Mapping<Address, String>,
+    /// `REVISION` once the factory runs the code with `pair_names` (set by `init` and `upgrade`).
+    revision: Var<u8>,
 }
+
+/// The revision of the Factory's code: 1 is the child-name fix (`pair_names`).
+pub const REVISION: u8 = 1;
 
 #[odra::module]
 impl Factory {
@@ -41,6 +46,7 @@ impl Factory {
     /// pairs only from then on, since it registers every pair it creates.
     pub fn init(&mut self, fee_to: Option<Address>, pair_factory: Address) {
         let caller = self.env().caller();
+        self.revision.set(REVISION);
         self.fee_to.set(fee_to);
         self.pair_factory.set(pair_factory);
         self.access_control
@@ -57,6 +63,14 @@ impl Factory {
         if let Some(dapp_registry) = dapp_registry {
             self.dapp.set_dapp_registry(&dapp_registry);
         }
+        self.revision.set(REVISION);
+    }
+
+    /// The revision of the code the factory was installed or last upgraded with (0 before the
+    /// child-name fix). A read call runs the caller's code on the chain's storage, so it is this
+    /// stored value that tells an upgraded factory.
+    pub fn revision(&self) -> u8 {
+        self.revision.get_or_default()
     }
 
     /// Points the factory to a dapp registry. Only an admin may call it.

@@ -17,7 +17,7 @@ use odra_modules::dapp::DappMetadata;
 /// Gas limits in motes: the use measured on nctl (protocol 2.0, with the 1_117_587 motes per stored
 /// byte of casper-test) plus about 20%. On a `payment_limited` chain a quarter of the unused limit is
 /// burned, while a limit below the use fails and costs the whole limit.
-mod gas {
+pub(crate) mod gas {
     const fn cspr(amount: u64) -> u64 {
         amount * 1_000_000_000
     }

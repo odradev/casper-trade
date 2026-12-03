@@ -264,6 +264,7 @@ dependencies = [
  "odra",
  "odra-cli",
  "odra-modules",
+ "odra-test",
 ]
 
 [[package]]
