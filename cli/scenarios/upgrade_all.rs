@@ -216,24 +216,10 @@ pub fn upgrade_all(
         .map_err(|e| format!("Factory upgrade failed: {e:?}"))?;
         log(format!("   upgraded{}", gas_used(env)));
     }
-    // The upgraded Factory must know every pair by the name the PairFactory stores it under.
-    for pair in &pairs {
-        let name = factory
-            .try_get_pair_name(pair.token0, pair.token1)
-            .map_err(|e| {
-                format!(
-                    "get_pair_name of {}: {e:?}",
-                    pair.pair.to_formatted_string()
-                )
-            })?;
-        if name != pair.name {
-            return Err(format!(
-                "the Factory names {} {name:?}, its PairCreated event {:?}: stopping before the pairs",
-                pair.pair.to_formatted_string(),
-                pair.name
-            ));
-        }
-    }
+    // No `get_pair_name` check here: for a pair from before the fix it reads `symbol()` of both
+    // tokens, and a livenet read call runs on this machine, which has no code for tokens outside
+    // the contracts file (or outside Odra at all). The pairs are upgraded by their `PairCreated`
+    // name, and each upgrade is checked against the package the PairFactory reports below.
 
     // 4. The pairs.
     log("4. Pairs");
