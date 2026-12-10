@@ -71,7 +71,7 @@ version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -82,7 +82,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -1026,7 +1026,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1681,7 +1681,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2059,8 +2059,7 @@ dependencies = [
 [[package]]
 name = "odra"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "99b4203d16573a1e0d82596fba244b8e7adbe764166b75d522d5df4c8dd10a2b"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "odra-casper-wasm-env",
  "odra-core",
@@ -2071,8 +2070,7 @@ dependencies = [
 [[package]]
 name = "odra-build"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdb39f561bb03a118f006825dff22296b859d10516dccc48fc6b6417aea5f93d"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "serde",
  "serde_json",
@@ -2081,8 +2079,7 @@ dependencies = [
 [[package]]
 name = "odra-casper-livenet-env"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c8d2251d64360ffe56117c446cc827589305809fa399c3706a495c01c2de7f5"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "anyhow",
  "blake2 0.10.6",
@@ -2097,8 +2094,7 @@ dependencies = [
 [[package]]
 name = "odra-casper-rpc-client"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5dba4da0d5c86a555e8867844b8aecf4bc382e416f2273461b1e2d4d29401154"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "base16",
  "bytes",
@@ -2122,8 +2118,7 @@ dependencies = [
 [[package]]
 name = "odra-casper-test-vm"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e407e9f52ed36268c268f935c4bdac5ed65b4ae3c5cd5c231b51b0f76d878d9e"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "casper-contract",
  "casper-engine-test-support",
@@ -2135,8 +2130,7 @@ dependencies = [
 [[package]]
 name = "odra-casper-wasm-env"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58d3790bfa649037118b29e86706e2c3953ee578f5b3c5418638ada0457c0422"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "casper-contract",
  "ink_allocator",
@@ -2147,8 +2141,7 @@ dependencies = [
 [[package]]
 name = "odra-cli"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be0777b5b61e982a432919ea47c621bd15f88ad27b1cddb9a90a8f5871f84a12"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2173,8 +2166,7 @@ dependencies = [
 [[package]]
 name = "odra-core"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddb0d4623369b00469e9701ac0a8193027164e3fa83aa65b473e3ee8fd28fbd1"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "anyhow",
  "casper-event-standard",
@@ -2189,8 +2181,7 @@ dependencies = [
 [[package]]
 name = "odra-macros"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ca7b5d12c3a2d8e4ddba5bd20a5dc247e1fa83b4d9bfbc9c2edf817b74766c1"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "convert_case 0.6.0",
  "derive-try-from-ref",
@@ -2204,8 +2195,7 @@ dependencies = [
 [[package]]
 name = "odra-modules"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c212d5909bfff3532db653b0429144afb01576570ba9ddc4c9a14b9e45b49fb6"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "base64 0.22.1",
  "odra",
@@ -2215,8 +2205,7 @@ dependencies = [
 [[package]]
 name = "odra-schema"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6e74f7c766c1e6928495dd4980ffba5a8f2e9c6cac95075cd64e68025144ed5"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "base64 0.22.1",
  "blake2 0.10.6",
@@ -2234,8 +2223,7 @@ dependencies = [
 [[package]]
 name = "odra-test"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c1de55901d133278835b31ab9c1066299809eb0cb528d8af859159106013eb6"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "odra-casper-test-vm",
  "odra-core",
@@ -2245,8 +2233,7 @@ dependencies = [
 [[package]]
 name = "odra-vm"
 version = "2.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23ad3ffb0f4687e6ce90d63b42470f932ebb681fe7370cb09fced898de3834cf"
+source = "git+https://github.com/odradev/odra.git?branch=fix%2Ffactory-child-name-2.10#843ede91bd9da54518fa2128065fe2d0768d7850"
 dependencies = [
  "anyhow",
  "backtrace",
@@ -2792,7 +2779,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3319,7 +3306,7 @@ dependencies = [
  "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3893,7 +3880,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
