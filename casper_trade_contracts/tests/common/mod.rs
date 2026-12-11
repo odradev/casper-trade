@@ -119,6 +119,13 @@ pub fn setup() -> TestContext {
 }
 
 impl TestContext {
+    /// The name the PairFactory stores the context's pair under.
+    #[allow(dead_code)]
+    pub fn pair_name(&self) -> String {
+        self.factory
+            .get_pair_name(self.token0.address(), self.token1.address())
+    }
+
     #[allow(dead_code)]
     pub fn add_liquidity(&mut self, token0_amount: U256, token1_amount: U256) -> OdraResult<U256> {
         self.env.set_caller(self.owner);

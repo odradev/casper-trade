@@ -17,7 +17,7 @@ use odra_modules::dapp::DappMetadata;
 /// Gas limits in motes: the use measured on nctl (protocol 2.0, with the 1_117_587 motes per stored
 /// byte of casper-test) plus about 20%. On a `payment_limited` chain a quarter of the unused limit is
 /// burned, while a limit below the use fails and costs the whole limit.
-mod gas {
+pub(crate) mod gas {
     const fn cspr(amount: u64) -> u64 {
         amount * 1_000_000_000
     }
@@ -123,7 +123,7 @@ pub fn dapp_registry_of(env: &HostEnv, contract: &Address) -> Option<Address> {
 fn pairs(
     env: &HostEnv,
     container: &DeployedContractsContainer,
-) -> Result<Vec<(String, PairHostRef)>, Error> {
+) -> Result<Vec<(String, String, PairHostRef)>, Error> {
     let factory = container.contract_ref::<Factory>(env)?.address();
     let names: BTreeMap<Address, String> = container
         .all_contracts()
@@ -148,13 +148,18 @@ fn pairs(
         let name = names
             .get(&event.pair)
             .cloned()
-            .unwrap_or(event.contract_name);
-        pairs.push((name, PairHostRef::new(event.pair, env.clone())));
+            .unwrap_or_else(|| event.contract_name.clone());
+        // The name the PairFactory keys the pair by, as the Factory announced it.
+        pairs.push((
+            name,
+            event.contract_name,
+            PairHostRef::new(event.pair, env.clone()),
+        ));
     }
     // Every pair of the contracts file was created by this Factory, so each one has its event.
     let missing: Vec<&str> = names
         .iter()
-        .filter(|(address, _)| !pairs.iter().any(|(_, pair)| pair.address() == **address))
+        .filter(|(address, _)| !pairs.iter().any(|(_, _, pair)| pair.address() == **address))
         .map(|(_, name)| name.as_str())
         .collect();
     if !missing.is_empty() {
@@ -236,7 +241,7 @@ impl Scenario for MigrateToDappRegistry {
         let pairs = pairs(env, container)?;
         let pair_factory_up_to_date = factory_was_up_to_date
             && !pairs.is_empty()
-            && pairs.iter().all(|(_, pair)| up_to_date(&pair.address()));
+            && pairs.iter().all(|(_, _, pair)| up_to_date(&pair.address()));
         upgrade_unless(
             pair_factory_up_to_date,
             "PairFactory",
@@ -248,16 +253,16 @@ impl Scenario for MigrateToDappRegistry {
         )?;
 
         // An upgraded pair takes the registry from the Factory.
-        for (name, pair) in pairs {
+        for (name, child_name, pair) in pairs {
             let pair_name = format!("Pair {}", name);
             upgrade_unless(
                 up_to_date(&pair.address()),
                 &pair_name,
                 pair.address(),
                 || {
-                    // The PairFactory keys its children by the pair symbol.
+                    // The PairFactory keys each pair by the name in its `PairCreated` event.
                     env.set_gas(gas::PAIR);
-                    pair_factory.try_upgrade_child_contract(pair.symbol())
+                    pair_factory.try_upgrade_child_contract(child_name.clone())
                 },
             )?;
             register(env, &mut registry, &name, pair.address(), false);
@@ -442,7 +447,7 @@ impl Scenario for CheckDappRegistry {
         members.extend(
             pairs(env, container)?
                 .into_iter()
-                .map(|(name, pair)| (name, pair.address())),
+                .map(|(name, _, pair)| (name, pair.address())),
         );
         for (name, address) in members {
             let points_back = registry.is_dapp_contract(&address)

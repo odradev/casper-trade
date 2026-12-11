@@ -3,7 +3,7 @@
   "toolchain": "rustc 1.94.0-nightly (8d670b93d 2025-12-31)",
   "toolkit": {
     "name": "Odra",
-    "version": "2.10.1"
+    "version": "2.12.0"
   },
   "authors": [],
   "repository": null,
@@ -248,6 +248,11 @@
       "discriminant": 20000
     },
     {
+      "name": "PairNotFound",
+      "description": "",
+      "discriminant": 4
+    },
+    {
       "name": "PermissionDenied",
       "description": "",
       "discriminant": 3
@@ -259,6 +264,16 @@
     }
   ],
   "entry_points": [
+    {
+      "name": "revision",
+      "description": "The revision of the code the factory was installed or last upgraded with (0 before the child-name fix). A read call runs the caller's code on the chain's storage, so it is this stored value that tells an upgraded factory.",
+      "is_mutable": false,
+      "is_payable": false,
+      "arguments": [],
+      "return_ty": "U8",
+      "is_contract_context": true,
+      "access": "public"
+    },
     {
       "name": "set_dapp_registry",
       "description": "Points the factory to a dapp registry. Only an admin may call it.",
@@ -408,7 +423,7 @@
     },
     {
       "name": "get_pair_name",
-      "description": "Returns the pair name under which it was deployed by factory.",
+      "description": "Returns the name under which the pair of the tokens is stored in the PairFactory: the name to pass to `upgrade_child_contract`.",
       "is_mutable": false,
       "is_payable": false,
       "arguments": [
@@ -599,6 +614,22 @@
             "value": "Key"
           }
         ]
+      },
+      {
+        "name": "pair_names",
+        "index": 6,
+        "kind": "mapping",
+        "key": "Key",
+        "value": {
+          "kind": "value",
+          "ty": "String"
+        }
+      },
+      {
+        "name": "revision",
+        "index": 7,
+        "kind": "value",
+        "ty": "U8"
       }
     ]
   }

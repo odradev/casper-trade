@@ -44,6 +44,17 @@ pub fn contract_name(token0_name: &str, token1_name: &str) -> String {
     "CSPR.trade: ".to_string() + token0_name + " - " + token1_name
 }
 
+/// The name of a new pair in the PairFactory: `lp_` and the bytes in hex.
+pub fn child_name(bytes: &[u8]) -> String {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    let mut name = String::from("lp_");
+    for byte in bytes {
+        name.push(HEX[(byte >> 4) as usize] as char);
+        name.push(HEX[(byte & 0x0f) as usize] as char);
+    }
+    name
+}
+
 pub fn contract_symbol(token0_symbol: &str, token1_symbol: &str) -> String {
     token0_symbol.to_string() + "-" + token1_symbol + " LP"
 }

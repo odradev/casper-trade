@@ -27,15 +27,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "android_system_properties"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
-dependencies = [
- "libc",
-]
-
-[[package]]
 name = "anstream"
 version = "0.6.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -155,6 +146,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
+name = "base64"
+version = "0.23.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+
+[[package]]
 name = "base64ct"
 version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -264,6 +261,7 @@ dependencies = [
  "odra",
  "odra-cli",
  "odra-modules",
+ "odra-test",
 ]
 
 [[package]]
@@ -600,20 +598,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 
 [[package]]
-name = "chrono"
-version = "0.4.42"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "145052bdd345b87320e369255277e3fb5152762ad123a901ef5c262dd38fe8d2"
-dependencies = [
- "iana-time-zone",
- "js-sys",
- "num-traits",
- "serde",
- "wasm-bindgen",
- "windows-link",
-]
-
-[[package]]
 name = "clap"
 version = "4.5.53"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -831,18 +815,6 @@ checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
 dependencies = [
  "const-oid",
  "zeroize",
-]
-
-[[package]]
-name = "derive-try-from-ref"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbbb627cfb801c132fa557fdf99ba5086d58db9aa7cdcf00be48523757fb297e"
-dependencies = [
- "proc-macro-error",
- "proc-macro2",
- "quote",
- "syn 2.0.111",
 ]
 
 [[package]]
@@ -1501,30 +1473,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "iana-time-zone"
-version = "0.1.64"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33e57f83510bb73707521ebaffa789ec8caf86f9657cad665b092b581d40e9fb"
-dependencies = [
- "android_system_properties",
- "core-foundation-sys",
- "iana-time-zone-haiku",
- "js-sys",
- "log",
- "wasm-bindgen",
- "windows-core",
-]
-
-[[package]]
-name = "iana-time-zone-haiku"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "icu_collections"
 version = "2.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1723,6 +1671,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
 
 [[package]]
+name = "jiff"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+]
+
+[[package]]
+name = "jiff-core"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e599b80292e597019b8b3e392de3f4bea2959ddfb8c7dff60e035e9e311a2c1b"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "0.2.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7b1af7547d47354bc438d797e3854601bde8f8d185780c5ba4ab27afa54f1ba"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.111",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.83"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1752,15 +1735,6 @@ dependencies = [
  "ecdsa",
  "elliptic-curve",
  "sha2",
-]
-
-[[package]]
-name = "lazy_static"
-version = "1.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
-dependencies = [
- "spin",
 ]
 
 [[package]]
@@ -2057,9 +2031,9 @@ dependencies = [
 
 [[package]]
 name = "odra"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "99b4203d16573a1e0d82596fba244b8e7adbe764166b75d522d5df4c8dd10a2b"
+checksum = "869dbb8aa6b397a036224300c328b75292584dbf59d8526bcd1f49d896053c16"
 dependencies = [
  "odra-casper-wasm-env",
  "odra-core",
@@ -2069,19 +2043,28 @@ dependencies = [
 
 [[package]]
 name = "odra-build"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdb39f561bb03a118f006825dff22296b859d10516dccc48fc6b6417aea5f93d"
+checksum = "b54f90971476e39d0ddbbcf08a59eeb747fea931b144027dec4ba8bf3e434379"
 dependencies = [
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "odra-casper-livenet-env"
-version = "2.10.1"
+name = "odra-casper-account-manager"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c8d2251d64360ffe56117c446cc827589305809fa399c3706a495c01c2de7f5"
+checksum = "455ba192484511216242ae02c8837bb155578f23a9424ad64d3526553f6a7f8b"
+dependencies = [
+ "casper-types 6.1.0",
+]
+
+[[package]]
+name = "odra-casper-livenet-env"
+version = "2.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99a8a53f79eecd68397e775f50e77d804e37e0715e3acc91bda1f38f2b7680de"
 dependencies = [
  "anyhow",
  "blake2 0.10.6",
@@ -2095,9 +2078,9 @@ dependencies = [
 
 [[package]]
 name = "odra-casper-rpc-client"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5dba4da0d5c86a555e8867844b8aecf4bc382e416f2273461b1e2d4d29401154"
+checksum = "4c30c3ba4a8fcb59825f0dcad4311c61544a90b5fa9a1a2ffb20c64dfe81311a"
 dependencies = [
  "base16",
  "bytes",
@@ -2106,12 +2089,14 @@ dependencies = [
  "dotenvy",
  "futures-util",
  "itertools 0.14.0",
+ "jsonrpc-lite",
+ "odra-casper-signing",
  "odra-core",
  "prettycli",
  "project-root",
- "rand 0.9.2",
  "reqwest",
  "reqwest-eventsource",
+ "serde",
  "serde_json",
  "thiserror",
  "tokio",
@@ -2119,10 +2104,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "odra-casper-test-vm"
-version = "2.10.1"
+name = "odra-casper-signing"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e407e9f52ed36268c268f935c4bdac5ed65b4ae3c5cd5c231b51b0f76d878d9e"
+checksum = "dd54184edb74df3a0edc464eddd37e15f1c7439133b14d27c02363592e258f83"
+dependencies = [
+ "casper-types 6.1.0",
+ "odra-casper-account-manager",
+ "serde_json",
+ "thiserror",
+ "ureq",
+]
+
+[[package]]
+name = "odra-casper-test-vm"
+version = "2.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06e7e24249bb6f4fe3f3ab6dd0c5a8eddcd19ced5c2709cc6a208712bddad2b9"
 dependencies = [
  "casper-contract",
  "casper-engine-test-support",
@@ -2133,27 +2131,26 @@ dependencies = [
 
 [[package]]
 name = "odra-casper-wasm-env"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58d3790bfa649037118b29e86706e2c3953ee578f5b3c5418638ada0457c0422"
+checksum = "349ff80e5b86fa9620c21bc2d9e87c253658248dad3afb1719d7bd8a11de7ca0"
 dependencies = [
  "casper-contract",
  "ink_allocator",
- "lazy_static",
  "odra-core",
 ]
 
 [[package]]
 name = "odra-cli"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be0777b5b61e982a432919ea47c621bd15f88ad27b1cddb9a90a8f5871f84a12"
+checksum = "9f3acffdd96e2110a2e4b7251e7a4548e7d76012aade9115ea8a0a52b3c2588e"
 dependencies = [
  "anyhow",
- "chrono",
  "clap",
  "clap_complete",
  "hex",
+ "jiff",
  "odra",
  "odra-casper-livenet-env",
  "odra-schema",
@@ -2171,11 +2168,12 @@ dependencies = [
 
 [[package]]
 name = "odra-core"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddb0d4623369b00469e9701ac0a8193027164e3fa83aa65b473e3ee8fd28fbd1"
+checksum = "8843b32c920d0e415d9d60fdd966b15c3037bc781dc46b8d14385f2da9df27e0"
 dependencies = [
  "anyhow",
+ "base64 0.22.1",
  "casper-event-standard",
  "casper-types 6.1.0",
  "num-traits",
@@ -2187,35 +2185,32 @@ dependencies = [
 
 [[package]]
 name = "odra-macros"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ca7b5d12c3a2d8e4ddba5bd20a5dc247e1fa83b4d9bfbc9c2edf817b74766c1"
+checksum = "50481f4f2906970d8f8b9240fe0cec9a94b3d0f6cd7d7a2fb227e1438e9061c3"
 dependencies = [
  "convert_case 0.6.0",
- "derive-try-from-ref",
  "itertools 0.14.0",
  "proc-macro2",
  "quote",
  "syn 2.0.111",
- "syn_derive",
 ]
 
 [[package]]
 name = "odra-modules"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c212d5909bfff3532db653b0429144afb01576570ba9ddc4c9a14b9e45b49fb6"
+checksum = "a9bc5c6d0eb91791e6dff9811138f0d5d77df185902227ed93153ef6fd93a68e"
 dependencies = [
- "base64 0.22.1",
  "odra",
  "odra-build",
 ]
 
 [[package]]
 name = "odra-schema"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6e74f7c766c1e6928495dd4980ffba5a8f2e9c6cac95075cd64e68025144ed5"
+checksum = "8024794bccce0cb0e1a915dd4815f4b6f06e9f680d279a36d832693a4374fde4"
 dependencies = [
  "base64 0.22.1",
  "blake2 0.10.6",
@@ -2232,9 +2227,9 @@ dependencies = [
 
 [[package]]
 name = "odra-test"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c1de55901d133278835b31ab9c1066299809eb0cb528d8af859159106013eb6"
+checksum = "b2ad8b63be36d238bbd2aac903e3a3a6b7f3587a4a971e34613aef8405fe8542"
 dependencies = [
  "odra-casper-test-vm",
  "odra-core",
@@ -2243,9 +2238,9 @@ dependencies = [
 
 [[package]]
 name = "odra-vm"
-version = "2.10.1"
+version = "2.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23ad3ffb0f4687e6ce90d63b42470f932ebb681fe7370cb09fced898de3834cf"
+checksum = "df326e20a347ddbf87eb69436fb260f5707c447229c0014d88f28b91c28583d1"
 dependencies = [
  "anyhow",
  "backtrace",
@@ -2385,6 +2380,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
 
 [[package]]
+name = "portable-atomic"
+version = "1.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+
+[[package]]
+name = "portable-atomic-util"
+version = "0.2.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
+dependencies = [
+ "portable-atomic",
+]
+
+[[package]]
 name = "potential_utf"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2417,51 +2427,6 @@ name = "prettycli"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b1c473f9468f75c869dcab128d9acbafe12a0b1b5f11d9bcc990b219fd83f47d"
-
-[[package]]
-name = "proc-macro-error"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da25490ff9892aab3fcf7c36f08cfb902dd3e71ca0f9f9517bea02a73a5ce38c"
-dependencies = [
- "proc-macro-error-attr",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
- "version_check",
-]
-
-[[package]]
-name = "proc-macro-error-attr"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1be40180e52ecc98ad80b184934baf3d0d29f979574e439af5a55274b35f869"
-dependencies = [
- "proc-macro2",
- "quote",
- "version_check",
-]
-
-[[package]]
-name = "proc-macro-error-attr2"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96de42df36bb9bba5542fe9f1a054b8cc87e172759a1868aa05c1f3acc89dfc5"
-dependencies = [
- "proc-macro2",
- "quote",
-]
-
-[[package]]
-name = "proc-macro-error2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11ec05c52be0a07b08061f7dd003e7d7092e0472bc731b4af7bb1ef876109802"
-dependencies = [
- "proc-macro-error-attr2",
- "proc-macro2",
- "quote",
-]
 
 [[package]]
 name = "proc-macro2"
@@ -2800,7 +2765,9 @@ version = "0.23.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "533f54bc6a7d4f647e46ad909549eda97bf5afc1585190ef692b4286b198bd8f"
 dependencies = [
+ "log",
  "once_cell",
+ "ring",
  "rustls-pki-types",
  "rustls-webpki",
  "subtle",
@@ -3141,12 +3108,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spin"
-version = "0.9.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6980e8d7511241f8acf4aebddbb1ff938df5eebe98691418c4468d0b72a96a67"
-
-[[package]]
 name = "spki"
 version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3243,18 +3204,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
-]
-
-[[package]]
-name = "syn_derive"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cdb066a04799e45f5d582e8fc6ec8e6d6896040d00898eb4e6a835196815b219"
-dependencies = [
- "proc-macro-error2",
- "proc-macro2",
- "quote",
- "syn 2.0.111",
 ]
 
 [[package]]
@@ -3662,6 +3611,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
+name = "ureq"
+version = "3.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a7ac20be9b7726e0bbdbf974c059676d9acb1cd414961f570a4e8231cacd7fc"
+dependencies = [
+ "base64 0.23.1",
+ "flate2",
+ "log",
+ "percent-encoding",
+ "rustls",
+ "rustls-pki-types",
+ "ureq-proto",
+ "utf8-zero",
+ "webpki-roots",
+]
+
+[[package]]
+name = "ureq-proto"
+version = "0.6.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "841583fc36089d7d59419568ae157f43a5a03a2e5a81ba87c77d1596ef46e922"
+dependencies = [
+ "base64 0.23.1",
+ "http",
+ "httparse",
+ "log",
+]
+
+[[package]]
 name = "url"
 version = "2.5.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3672,6 +3650,12 @@ dependencies = [
  "percent-encoding",
  "serde",
 ]
+
+[[package]]
+name = "utf8-zero"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8c0a043c9540bae7c578c88f91dda8bd82e59ae27c21baca69c8b191aaf5a6e"
 
 [[package]]
 name = "utf8_iter"
@@ -3871,6 +3855,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "webpki-roots"
+version = "1.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
+dependencies = [
+ "rustls-pki-types",
+]
+
+[[package]]
 name = "winapi"
 version = "0.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3900,41 +3893,6 @@ name = "winapi-x86_64-pc-windows-gnu"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
-
-[[package]]
-name = "windows-core"
-version = "0.62.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
-dependencies = [
- "windows-implement",
- "windows-interface",
- "windows-link",
- "windows-result",
- "windows-strings",
-]
-
-[[package]]
-name = "windows-implement"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.111",
-]
-
-[[package]]
-name = "windows-interface"
-version = "0.59.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.111",
-]
 
 [[package]]
 name = "windows-link"
