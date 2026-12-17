@@ -1,7 +1,9 @@
 use super::utils::{create_token_ref, parse_token_input};
+use casper_trade_contracts::factory::Factory;
 use casper_trade_contracts::pair::PairFactory;
-use casper_trade_contracts::utils::{contract_symbol, sort_tokens};
+use casper_trade_contracts::utils::sort_tokens;
 use odra::host::HostEnv;
+use odra::prelude::Addressable;
 use odra::schema::casper_contract_schema::NamedCLType;
 use odra_cli::{
     scenario::{Args, Error, Scenario, ScenarioMetadata},
@@ -48,6 +50,10 @@ impl Scenario for UpgradePairs {
 
         // Get the PairFactory
         let mut pair_factory = container.contract_ref::<PairFactory>(env)?;
+        // The name each pair is stored under in the PairFactory, from the Factory's events.
+        let factory = container.contract_ref::<Factory>(env)?;
+        let pairs = super::upgrade_all::read_pairs(env, factory.address())
+            .map_err(|message| Error::OdraError { message })?;
 
         odra_cli::log("Upgrading pairs created by PairFactory:");
         odra_cli::log(format!("  Token pairs to upgrade: {:?}", pair_specs));
@@ -104,7 +110,15 @@ impl Scenario for UpgradePairs {
             let token_a_symbol = token_a.symbol();
             let token_b_symbol = token_b.symbol();
 
-            let pair_symbol = contract_symbol(&token_a_symbol, &token_b_symbol);
+            // The name from the Factory's `PairCreated` event: `Factory::get_pair_name` would read
+            // the tokens' symbols, and a livenet read call needs the tokens' code on this machine.
+            let pair_symbol = pairs
+                .iter()
+                .find(|pair| pair.token0 == token0_address && pair.token1 == token1_address)
+                .map(|pair| pair.name.clone())
+                .ok_or_else(|| Error::OdraError {
+                    message: format!("no PairCreated event for the pair {}", pair_spec),
+                })?;
 
             odra_cli::log(format!(
                 "  Sorted tokens: token0={}, token1={}",

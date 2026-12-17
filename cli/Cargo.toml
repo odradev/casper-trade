@@ -9,6 +9,9 @@ odra = { workspace = true }
 odra-cli = { workspace = true }
 odra-modules = { workspace = true }
 
+[dev-dependencies]
+odra-test = { workspace = true }
+
 [[bin]]
 name = "casper_trade_cli"
 path = "cli.rs"

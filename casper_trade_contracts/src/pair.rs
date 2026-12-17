@@ -22,7 +22,8 @@ pub mod errors;
 pub mod events;
 
 pub const MINIMUM_LIQUIDITY: u64 = 1000;
-pub const NEWEST_REVISION: u8 = 3;
+/// 4: the child-name fix (a pair upgraded to it, or created by it, has 4).
+pub const NEWEST_REVISION: u8 = 4;
 
 pub const TOKEN0_KEY: &str = "token0";
 pub const TOKEN1_KEY: &str = "token1";
@@ -73,6 +74,13 @@ impl Pair {
         token1: Address,
         dapp_registry: Address,
     ) {
+        // Only a factory contract creates a pair, and it names itself as the pair's factory. In a
+        // factory-created contract the caller is the caller of the PairFactory, so a pair made by
+        // calling the PairFactory directly (an account, or a contract posing as another factory)
+        // is refused.
+        if !factory.is_contract() || self.env().caller() != factory {
+            self.env().revert(PairError::Forbidden);
+        }
         self.factory.set(factory);
         self.revision.set(NEWEST_REVISION);
         self.dapp.set_dapp_registry(&dapp_registry);
@@ -107,6 +115,13 @@ impl Pair {
             initial_supply,
         );
         self.env().emit_event(PairInitialized { token0, token1 });
+    }
+
+    /// The revision stored by the last `init` or `upgrade`: `NEWEST_REVISION` once the pair runs
+    /// the current code. A read call runs the caller's code on the chain's storage, so it is the
+    /// stored value, not the presence of this entry point, that tells an upgraded pair.
+    pub fn revision(&self) -> u8 {
+        self.revision.get_or_default()
     }
 
     pub fn upgrade(&mut self) {

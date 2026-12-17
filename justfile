@@ -24,7 +24,7 @@ cli *ARGS:
     cargo run --bin casper_trade_cli -- {{ARGS}}
 
 # Run an upgrade scenario for contracts recorded for the configured network.
-# Supported targets: Router, Factory, Pairs.
+# Supported targets: Router, Factory (the PairFactory), TradeFactory (the Factory), Pairs.
 upgrade target *args: build
     cargo run --bin casper_trade_cli -- scenario Upgrade{{target}} {{args}}
 
